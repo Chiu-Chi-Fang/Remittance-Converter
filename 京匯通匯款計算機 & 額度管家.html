@@ -3,8 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>京匯通匯款計算器</title>
+    <title>京匯通匯款計算器 & 額度管家</title>
     <style>
+        /* ====== 簡約可愛風 基礎設定 ====== */
+        :root {
+            --bg-color: #f4f7fb;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-sub: #64748b;
+            --border-color: #e2e8f0;
+            --primary-blue: #7baaff;
+            --primary-blue-hover: #5a94fc;
+            --success-green: #6ee7b7;
+            --success-green-hover: #34d399;
+            --danger-red: #fb7185;
+            --warning-yellow: #fcd34d;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,133 +27,243 @@
         }
         
         body {
-            font-family: 'Microsoft JhengHei', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
+            font-family: 'Nunito', 'Microsoft JhengHei', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 30px 20px;
             min-height: 100vh;
         }
         
+        /* 拓寬容器以容納雙欄 */
         .container {
-            max-width: 900px;
+            max-width: 1100px;
             margin: 0 auto;
         }
         
+        /* ====== 標題區 ====== */
         .header {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            margin-bottom: 20px;
             text-align: center;
+            margin-bottom: 30px;
         }
         
         .header h1 {
-            color: #764ba2;
-            font-size: 32px;
-            margin-bottom: 10px;
+            color: var(--text-main);
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
         
         .header p {
-            color: #666;
-            font-size: 14px;
+            color: var(--text-sub);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* ====== 雙排版面設定 ====== */
+        .two-column-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start; /* 讓兩欄各自獨立往上對齊 */
         }
         
+        /* ====== 卡片設計 ====== */
         .card {
-            background: white;
+            background: var(--card-bg);
             padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            margin-bottom: 20px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.8);
         }
         
         .card h2 {
-            color: #764ba2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-main);
             margin-bottom: 25px;
-            font-size: 22px;
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 12px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .card-icon {
+            background: #f1f5f9;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-right: 10px;
+            font-size: 18px;
         }
         
-        /* 匯率設定區 */
+        /* ====== 匯率設定區 ====== */
         .rate-setup {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
+            background: #f8fafc;
             padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
         }
         
         .rate-setup h3 {
-            font-size: 16px;
+            font-size: 14px;
+            color: var(--text-sub);
             margin-bottom: 15px;
+            font-weight: 600;
         }
         
         .rate-inputs {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
         
-        .rate-inputs input {
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
+        .input-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-wrapper label {
+            font-size: 13px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-sub);
+        }
+
+        /* 可愛圓潤的輸入框 */
+        input[type="number"], input[type="text"] {
+            padding: 14px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
             font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(123, 170, 255, 0.15);
+        }
+
+        .rate-inputs input {
             text-align: center;
+            font-size: 18px;
         }
         
         .current-rate {
-            background: rgba(255,255,255,0.2);
-            padding: 15px;
-            border-radius: 8px;
+            margin-top: 15px;
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
             text-align: center;
-            font-size: 18px;
-            font-weight: bold;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-sub);
+            border: 1px dashed var(--border-color);
         }
         
-        /* 額度顯示 */
+        /* ====== 額度顯示 ====== */
         .quota-display {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: #f8fafc;
             padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-        }
-        
-        .quota-number {
-            font-size: 48px;
-            font-weight: bold;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
             text-align: center;
-            margin: 20px 0;
         }
         
         .quota-label {
-            text-align: center;
-            font-size: 16px;
-            opacity: 0.9;
+            font-size: 14px;
+            color: var(--text-sub);
+            font-weight: 600;
         }
         
+        .quota-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin: 10px 0;
+            letter-spacing: -1px;
+        }
+        
+        /* 圓潤進度條 */
         .progress-bar {
-            background: rgba(255,255,255,0.3);
-            height: 30px;
-            border-radius: 15px;
+            background: var(--border-color);
+            height: 16px;
+            border-radius: 99px;
             overflow: hidden;
-            margin: 20px 0;
+            margin: 15px 0;
+            position: relative;
         }
         
         .progress-fill {
-            background: white;
+            background: var(--primary-blue);
             height: 100%;
-            transition: width 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #764ba2;
-            font-weight: bold;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 99px;
         }
         
-        /* 表單 */
+        /* ====== 按鈕設計 (可愛藥丸狀) ====== */
+        .btn {
+            background: var(--primary-blue);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 99px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background: var(--primary-blue-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(123, 170, 255, 0.3);
+        }
+        
+        .btn-success {
+            background: var(--success-green);
+            color: #065f46;
+        }
+
+        .btn-success:hover {
+            background: var(--success-green-hover);
+            box-shadow: 0 8px 20px rgba(110, 231, 183, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-sub);
+            padding: 6px 16px;
+            font-size: 13px;
+            width: auto;
+            border-radius: 99px;
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--text-sub);
+            color: var(--text-main);
+            transform: translateY(-1px);
+        }
+        
+        /* ====== 表單設計 ====== */
         .form-group {
             margin-bottom: 20px;
         }
@@ -146,169 +271,117 @@
         .form-group label {
             display: block;
             margin-bottom: 10px;
-            color: #333;
-            font-weight: bold;
-            font-size: 16px;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 15px;
         }
-        
-        .form-group input {
-            width: 100%;
-            padding: 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 18px;
-            transition: border 0.3s;
-        }
-        
-        .form-group input:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-        
-        /* 按鈕 */
-        .btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px 40px;
-            border: none;
-            border-radius: 8px;
-            font-size: 18px;
-            cursor: pointer;
-            transition: transform 0.2s;
-            width: 100%;
-            margin-bottom: 10px;
-        }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-        
-        .btn-secondary {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        }
-        
-        .btn-success {
-            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-        }
-        
-        /* 結果顯示 */
+
+        /* ====== 運算結果 (仿京匯通收據樣式) ====== */
         .result-box {
-            background: #f8f9fa;
-            padding: 25px;
-            border-radius: 10px;
             margin-top: 25px;
-            border-left: 5px solid #667eea;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
-        .result-box h3 {
-            color: #764ba2;
-            margin-bottom: 20px;
-            font-size: 20px;
-        }
-        
-        .result-item {
-            padding: 15px;
-            margin-bottom: 15px;
+        .receipt-card {
             background: white;
-            border-radius: 8px;
-            font-size: 16px;
-        }
-        
-        .result-item strong {
-            color: #764ba2;
-            display: block;
-            margin-bottom: 8px;
-            font-size: 14px;
-        }
-        
-        .result-value {
-            font-size: 28px;
-            font-weight: bold;
-            color: #333;
-        }
-        
-        .highlight {
-            background: #d4edda;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 15px 0;
-            border-left: 4px solid #28a745;
-        }
-        
-        .highlight h4 {
-            color: #155724;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
             margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .receipt-header {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--text-sub);
+        }
+
+        .summary-row.fee {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .summary-row.total {
             font-size: 18px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border-color);
         }
         
-        .split-plan {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-        
-        .split-plan .title {
-            color: #667eea;
-            font-weight: bold;
-            margin-bottom: 10px;
-            font-size: 16px;
-        }
-        
-        .split-plan .amount {
-            font-size: 24px;
-            font-weight: bold;
-            color: #333;
-            margin: 5px 0;
-        }
-        
-        .split-plan .detail {
-            color: #666;
+        .alert-box {
+            background: #fef2f2;
+            border: 1px solid #fecdd3;
+            color: #be123c;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
             font-size: 14px;
+            font-weight: 600;
         }
-        
+
+        .alert-box.warning {
+            background: #fffbeb;
+            border-color: #fde68a;
+            color: #b45309;
+        }
+
         .fee-badge {
             display: inline-block;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: bold;
-            margin-left: 10px;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 700;
         }
         
         .fee-low {
-            background: #d4edda;
-            color: #155724;
+            background: #d1fae5;
+            color: #065f46;
         }
         
         .fee-high {
-            background: #fff3cd;
-            color: #856404;
+            background: #fef3c7;
+            color: #92400e;
         }
         
-        .warning {
-            background: #fff3cd;
-            border-left-color: #ffc107;
-            color: #856404;
-        }
-        
-        .error {
-            background: #f8d7da;
-            border-left-color: #dc3545;
-            color: #721c24;
-        }
-        
-        /* 歷史記錄 */
+        /* ====== 歷史記錄 ====== */
         .history-item {
             background: white;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 10px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin-bottom: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-left: 4px solid #667eea;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .history-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.03);
+            border-color: #cbd5e1;
         }
         
         .history-info {
@@ -316,79 +389,146 @@
         }
         
         .history-date {
-            color: #999;
+            color: #94a3b8;
             font-size: 12px;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
+            font-weight: 600;
         }
         
         .history-amount {
-            font-size: 20px;
-            font-weight: bold;
-            color: #333;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .history-sub {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-top: 2px;
         }
         
         .history-note {
-            color: #666;
-            font-size: 14px;
-            margin-top: 5px;
+            color: var(--text-sub);
+            font-size: 13px;
+            margin-top: 6px;
+            background: #f1f5f9;
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-block;
         }
         
         .history-actions {
             display: flex;
-            gap: 10px;
+            gap: 6px; /* 按鈕之間的間距 */
         }
         
         .icon-btn {
-            background: none;
-            border: none;
-            font-size: 20px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            color: var(--text-sub);
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            padding: 5px 10px;
-            border-radius: 5px;
-            transition: background 0.2s;
-        }
-        
-        .icon-btn:hover {
-            background: #f0f0f0;
-        }
-        
-        .balance-indicator {
-            background: rgba(102, 126, 234, 0.1);
-            padding: 10px;
-            border-radius: 5px;
-            margin-top: 10px;
-            text-align: center;
+            transition: all 0.2s;
             font-size: 14px;
-            color: #667eea;
+        }
+        
+        .icon-btn.edit:hover {
+            background: #e0f2fe;
+            color: #0284c7;
+            border-color: #bae6fd;
+        }
+
+        .icon-btn.delete:hover {
+            background: #fee2e2;
+            color: #ef4444;
+            border-color: #fca5a5;
         }
         
         .savings-highlight {
-            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-            color: white;
-            padding: 15px;
-            border-radius: 8px;
+            background: #ecfdf5;
+            color: #065f46;
+            padding: 12px;
+            border-radius: 12px;
             text-align: center;
-            margin-top: 15px;
+            font-size: 14px;
+            font-weight: 700;
+            border: 1px solid #a7f3d0;
+            margin-bottom: 15px;
+        }
+
+        /* ====== 自訂彈窗 (Modal) ====== */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: modalPop 0.3s ease-out;
+        }
+        @keyframes modalPop {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .modal-content h3 {
+            margin-bottom: 10px;
+            color: var(--text-main);
             font-size: 18px;
-            font-weight: bold;
+        }
+        .modal-content p {
+            color: var(--text-sub);
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        .modal-content input {
+            width: 100%;
+            margin-bottom: 20px;
+            border: 2px solid var(--border-color);
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .modal-content input:focus {
+            border-color: var(--primary-blue);
+        }
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+        .modal-actions .btn {
+            width: auto;
+            padding: 10px 20px;
+            margin: 0;
         }
         
-        @media (max-width: 768px) {
-            .rate-inputs {
-                grid-template-columns: 1fr;
-            }
-            
-            .quota-number {
-                font-size: 36px;
-            }
-            
-            .result-value {
-                font-size: 22px;
-            }
-            
-            .split-plan .amount {
-                font-size: 20px;
-            }
+        /* ====== 響應式設計 (手機自動變單欄) ====== */
+        @media (max-width: 850px) {
+            .two-column-layout { grid-template-columns: 1fr; gap: 0; }
+            .rate-inputs { grid-template-columns: 1fr; gap: 10px; }
+            .quota-number { font-size: 32px; }
+            .card { padding: 20px; }
+            .card h2 { flex-direction: column; align-items: flex-start; gap: 10px; }
         }
     </style>
 </head>
@@ -396,431 +536,592 @@
     <div class="container">
         <!-- 標題 -->
         <div class="header">
-            <h1>🍫 京匯通匯款計算器</h1>
-            <p>快速計算進貨金額、剩餘額度、最佳分次方案</p>
+            <h1><span style="font-size: 32px;">🍫</span> 京匯通管家</h1>
+            <p>乾淨、簡約、精準的進貨試算工具</p>
         </div>
 
-        <!-- 匯率設定 -->
-        <div class="card">
-            <h2>⚙️ 匯率設定</h2>
-            <div class="rate-setup">
-                <h3>💡 輸入實際匯款資料，自動計算京匯通匯率</h3>
-                <div class="rate-inputs">
-                    <input type="number" id="actualTWD" placeholder="實際匯出台幣 (含手續費)" step="0.01">
-                    <input type="number" id="actualMYR" placeholder="實際收到馬幣" step="0.01">
-                </div>
-                <button class="btn btn-success" onclick="calculateAndSetRate()">🧮 計算並套用匯率</button>
-                <div class="current-rate" id="currentRate">
-                    當前匯率：1 TWD = 0.145000 MYR
-                </div>
-            </div>
-        </div>
-
-        <!-- 本月剩餘額度 -->
-        <div class="card">
-            <h2>💰 本月剩餘額度</h2>
-            <div class="quota-display">
-                <div class="quota-label">本月還可以匯款</div>
-                <div class="quota-number" id="remainingQuota">NT$ 200,000</div>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressBar">0%</div>
-                </div>
-                <div class="quota-label">已使用 <span id="usedQuota">NT$ 0</span> / NT$ 200,000</div>
-            </div>
-            <button class="btn btn-secondary" onclick="resetMonth()">🔄 重置月份</button>
-        </div>
-
-        <!-- 進貨計算 -->
-        <div class="card">
-            <h2>🧮 進貨匯款計算</h2>
-            <div class="form-group">
-                <label>📦 本次進貨金額（馬幣 MYR）</label>
-                <input type="number" id="purchaseAmount" placeholder="輸入進貨金額" step="0.01">
-            </div>
-            <div class="form-group">
-                <label>📝 備註說明（選填）</label>
-                <input type="text" id="purchaseNote" placeholder="例如：可可粉第一批">
-            </div>
-            <button class="btn" onclick="calculatePurchase()">💡 計算最佳方案</button>
+        <!-- 雙欄排版容器 -->
+        <div class="two-column-layout">
             
-            <div id="calculationResult"></div>
-        </div>
+            <!-- ====== 左欄：設定與額度 ====== -->
+            <div class="left-col">
+                <!-- 匯率設定 -->
+                <div class="card">
+                    <h2>
+                        <div style="display: flex; align-items: center;">
+                            <span class="card-icon">⚙️</span> 匯率設定
+                        </div>
+                    </h2>
+                    <div class="rate-setup">
+                        <h3>直接輸入官方介面「匯款概要」顯示的匯率：</h3>
+                        <div class="rate-inputs">
+                            <div class="input-wrapper">
+                                <label>付款匯率 (1 USD = ? TWD)</label>
+                                <input type="number" id="rateUsdToTwd" placeholder="31.738" step="0.001" onfocus="this.select()">
+                            </div>
+                            <div class="input-wrapper">
+                                <label>收款匯率 (1 USD = ? MYR)</label>
+                                <input type="number" id="rateUsdToMyr" placeholder="3.8617425" step="0.0000001" onfocus="this.select()">
+                            </div>
+                        </div>
+                        <button class="btn" onclick="calculateAndSetRate()">💾 儲存設定</button>
+                        <div class="current-rate" id="currentRate">載入中...</div>
+                    </div>
+                </div>
 
-        <!-- 匯款歷史 -->
-        <div class="card">
-            <h2>📋 本月匯款記錄</h2>
-            <div id="historyList">
-                <p style="text-align: center; color: #999; padding: 20px;">尚無匯款記錄</p>
+                <!-- 本月剩餘額度 -->
+                <div class="card">
+                    <h2>
+                        <div style="display: flex; align-items: center;">
+                            <span class="card-icon">💰</span> 額度總覽
+                        </div>
+                        <button class="btn-outline" onclick="resetMonth()">🔄 重置月份</button>
+                    </h2>
+                    <div class="quota-display">
+                        <div class="quota-label">本月還可匯款</div>
+                        <div class="quota-number" id="remainingQuota">NT$ 200,000</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressBar"></div>
+                        </div>
+                        <div class="quota-label">已使用 <span id="usedQuota" style="font-weight:700; color:var(--text-main);">NT$ 0</span> / 20萬 (單日上限 5萬)</div>
+                    </div>
+                </div>
+            </div> <!-- 結束左欄 -->
+
+            <!-- ====== 右欄：計算與歷史 ====== -->
+            <div class="right-col">
+                <!-- 進貨計算 -->
+                <div class="card">
+                    <h2>
+                        <div style="display: flex; align-items: center;">
+                            <span class="card-icon">🧮</span> 匯款試算
+                        </div>
+                    </h2>
+                    <div class="form-group">
+                        <label>本次進貨金額 (馬幣 MYR)</label>
+                        <input type="number" id="purchaseAmount" placeholder="輸入需支付的 MYR 總額" step="0.01" oninput="previewTWD(); saveDraft()">
+                        <div id="livePreview" style="font-size: 14px; color: var(--primary-blue); font-weight: 700; margin-top: 8px; min-height: 20px;"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>備註說明 (選填)</label>
+                        <input type="text" id="purchaseNote" placeholder="例如：可可粉第一批貨款" oninput="saveDraft()">
+                    </div>
+                    <button class="btn" onclick="calculatePurchase()">✨ 計算匯款方案</button>
+                    
+                    <div id="calculationResult"></div>
+                </div>
+
+                <!-- 匯款歷史 -->
+                <div class="card">
+                    <h2>
+                        <div style="display: flex; align-items: center;">
+                            <span class="card-icon">📋</span> 歷史記錄
+                        </div>
+                        <button class="btn-outline" onclick="exportHistory()">📥 匯出CSV</button>
+                    </h2>
+                    <div id="historyList">
+                        <p style="text-align: center; color: #cbd5e1; padding: 20px; font-weight: 600;">尚無匯款記錄</p>
+                    </div>
+                </div>
+            </div> <!-- 結束右欄 -->
+
+        </div> <!-- 結束雙欄容器 -->
+    </div>
+
+    <!-- 自訂彈窗 -->
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle">提示</h3>
+            <p id="modalMessage">訊息內容</p>
+            
+            <label id="modalLabel1" style="display:none; font-size:13px; font-weight:700; color:var(--text-sub); margin-bottom:4px;">馬幣 (MYR)</label>
+            <input type="number" id="modalInput" style="display:none;" step="0.01">
+            
+            <label id="modalLabel2" style="display:none; font-size:13px; font-weight:700; color:var(--text-sub); margin-bottom:4px;">應付台幣 (TWD)</label>
+            <input type="number" id="modalInput2" style="display:none;" step="1">
+            
+            <div class="modal-actions">
+                <button id="modalBtnCancel" class="btn btn-outline">取消</button>
+                <button id="modalBtnConfirm" class="btn">確認</button>
             </div>
         </div>
     </div>
 
     <script>
-        // 全域變數
-        let exchangeRate = 0.145; // TWD to MYR
-        let usdToTwd = 31.5;
+        // 核心邏輯
+        let usdToTwd = 31.738;
+        let usdToMyr = 3.8617425;
         let remittances = [];
         const MONTHLY_LIMIT = 200000;
         const MAX_SINGLE = 50000;
-        const FEE_THRESHOLD = 30000; // 手續費門檻
 
-        // 初始化
+        // --- 自訂彈窗邏輯 ---
+        let modalCallback = null;
+        function showModal({ title, message, type = 'alert', defaultValue = '', confirmText = '確認', callback }) {
+            document.getElementById('customModal').style.display = 'flex';
+            document.getElementById('modalTitle').textContent = title || '提示';
+            document.getElementById('modalMessage').innerHTML = message || '';
+            
+            const input1 = document.getElementById('modalInput');
+            const input2 = document.getElementById('modalInput2');
+            const label1 = document.getElementById('modalLabel1');
+            const label2 = document.getElementById('modalLabel2');
+            
+            if (type === 'prompt') {
+                input1.style.display = 'block';
+                input2.style.display = 'none';
+                label1.style.display = 'none';
+                label2.style.display = 'none';
+                input1.value = defaultValue;
+                setTimeout(() => { input1.focus(); input1.select(); }, 100);
+            } else if (type === 'edit-record') {
+                input1.style.display = 'block';
+                input2.style.display = 'block';
+                label1.style.display = 'block';
+                label2.style.display = 'block';
+                input1.value = defaultValue.myr;
+                input2.value = defaultValue.twd;
+                setTimeout(() => { input1.focus(); input1.select(); }, 100);
+            } else {
+                input1.style.display = 'none';
+                input2.style.display = 'none';
+                label1.style.display = 'none';
+                label2.style.display = 'none';
+            }
+
+            document.getElementById('modalBtnCancel').style.display = type === 'alert' ? 'none' : 'block';
+            document.getElementById('modalBtnConfirm').textContent = confirmText;
+            modalCallback = callback;
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').style.display = 'none';
+        }
+
+        document.getElementById('modalBtnCancel').onclick = () => {
+            closeModal();
+            if (modalCallback) modalCallback(null);
+        };
+
+        document.getElementById('modalBtnConfirm').onclick = () => {
+            const input1 = document.getElementById('modalInput');
+            const input2 = document.getElementById('modalInput2');
+            let val;
+            
+            if (input2.style.display === 'block') { // 雙輸入框模式 (修改紀錄)
+                val = { myr: input1.value, twd: input2.value };
+            } else if (input1.style.display === 'block') { // 單輸入框模式
+                val = input1.value;
+            } else { // 純確認模式
+                val = true;
+            }
+            
+            closeModal();
+            if (modalCallback) modalCallback(val);
+        };
+
+        // 讓彈窗輸入框支援 Enter 鍵切換與確認
+        document.getElementById('modalInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (document.getElementById('modalInput2').style.display === 'block') {
+                    document.getElementById('modalInput2').focus();
+                    document.getElementById('modalInput2').select();
+                } else {
+                    document.getElementById('modalBtnConfirm').click();
+                }
+            }
+        });
+        document.getElementById('modalInput2').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                document.getElementById('modalBtnConfirm').click();
+            }
+        });
+        // ------------------
+
         window.onload = function() {
             loadData();
             updateDisplay();
+            document.getElementById('rateUsdToTwd').value = usdToTwd;
+            document.getElementById('rateUsdToMyr').value = usdToMyr;
         };
 
-        // 計算手續費
-        function calculateFee(twdAmount) {
-            return twdAmount < FEE_THRESHOLD ? 10 * usdToTwd : 14 * usdToTwd;
+        function calculateRemittance(myrAmount) {
+            let usdPrincipal = Math.round((myrAmount / usdToMyr) * 100) / 100;
+            let feeUsd = 10;
+            let twdTotal = Math.round((usdPrincipal + feeUsd) * usdToTwd);
+
+            if (twdTotal >= 30000) { 
+                feeUsd = 14;
+                twdTotal = Math.round((usdPrincipal + feeUsd) * usdToTwd);
+            }
+
+            return {
+                myr: myrAmount,
+                usdPrincipal: usdPrincipal,
+                usdFee: feeUsd,
+                usdTotal: usdPrincipal + feeUsd,
+                twdTotal: twdTotal
+            };
         }
 
-        // 計算並設定匯率
         function calculateAndSetRate() {
-            const actualTWD = parseFloat(document.getElementById('actualTWD').value);
-            const actualMYR = parseFloat(document.getElementById('actualMYR').value);
+            const newUsdToTwd = parseFloat(document.getElementById('rateUsdToTwd').value);
+            const newUsdToMyr = parseFloat(document.getElementById('rateUsdToMyr').value);
 
-            if (!actualTWD || !actualMYR || actualTWD <= 0 || actualMYR <= 0) {
-                alert('❌ 請輸入有效的台幣和馬幣金額！');
+            if (!newUsdToTwd || !newUsdToMyr) {
+                showModal({ title: '⚠️ 錯誤', message: '請輸入有效的匯率數值！', type: 'alert' });
                 return;
             }
 
-            // 判斷手續費
-            let fee = calculateFee(actualTWD - 500); // 粗估扣除手續費後的金額
-            let twdWithoutFee = actualTWD - fee;
+            usdToTwd = newUsdToTwd;
+            usdToMyr = newUsdToMyr;
 
-            // 計算匯率
-            exchangeRate = actualMYR / twdWithoutFee;
-
-            // 更新顯示
-            document.getElementById('currentRate').textContent = 
-                `當前匯率：1 TWD = ${exchangeRate.toFixed(6)} MYR`;
-
-            // 儲存
-            localStorage.setItem('exchangeRate', exchangeRate);
+            saveData();
+            updateDisplay();
             
-            alert(`✅ 匯率已更新！\n1 TWD = ${exchangeRate.toFixed(6)} MYR\n\n計算說明：\n實際匯出：NT$ ${actualTWD.toFixed(0)}\n扣除手續費：NT$ ${fee.toFixed(0)}\n實際匯款：NT$ ${twdWithoutFee.toFixed(0)}\n收到馬幣：MYR ${actualMYR.toFixed(2)}`);
+            const btn = document.querySelector('.rate-setup .btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✅ 已儲存';
+            btn.style.background = 'var(--success-green)';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = 'var(--primary-blue)';
+            }, 2000);
         }
 
-        // 計算進貨方案
         function calculatePurchase() {
             const purchaseMYR = parseFloat(document.getElementById('purchaseAmount').value);
             const note = document.getElementById('purchaseNote').value;
 
             if (!purchaseMYR || purchaseMYR <= 0) {
-                alert('❌ 請輸入有效的進貨金額！');
+                showModal({ title: '⚠️ 錯誤', message: '請輸入有效的進貨金額！', type: 'alert' });
                 return;
             }
 
-            // 計算需要的台幣
-            const needTWD = purchaseMYR / exchangeRate;
-            
-            // 計算剩餘額度
-            const used = remittances.reduce((sum, r) => sum + r.totalTWD, 0);
+            const used = remittances.reduce((sum, r) => sum + r.twdTotal, 0);
             const remaining = MONTHLY_LIMIT - used;
+            const res = calculateRemittance(purchaseMYR);
 
             let resultHTML = '<div class="result-box">';
-            resultHTML += '<h3>📊 計算結果</h3>';
 
-            // 1. 進貨總額
-            resultHTML += '<div class="result-item">';
-            resultHTML += '<strong>1️⃣ 本次進貨總額</strong>';
-            resultHTML += `<div class="result-value">MYR ${purchaseMYR.toFixed(2)}</div>`;
-            resultHTML += `<div class="detail" style="color: #666; margin-top: 5px;">約需台幣 NT$ ${needTWD.toFixed(0)}</div>`;
-            resultHTML += '</div>';
+            if (res.twdTotal > remaining) {
+                resultHTML += `
+                    <div class="alert-box">
+                        ⚠️ 餘額不足<br>
+                        <span style="font-weight:400; font-size:13px;">本次匯款需 NT$ ${res.twdTotal.toLocaleString()}，但本月額度僅剩 NT$ ${remaining.toLocaleString()}。</span>
+                    </div>`;
+                document.getElementById('calculationResult').innerHTML = resultHTML;
+                return;
+            }
 
-            // 2. 剩餘額度
-            resultHTML += '<div class="result-item">';
-            resultHTML += '<strong>2️⃣ 本月剩餘額度</strong>';
-            resultHTML += `<div class="result-value">NT$ ${remaining.toFixed(0)}</div>`;
-            resultHTML += `<div class="detail" style="color: #666; margin-top: 5px;">已使用 NT$ ${used.toFixed(0)} / NT$ ${MONTHLY_LIMIT.toLocaleString()}</div>`;
-            resultHTML += '</div>';
+            if (res.twdTotal <= MAX_SINGLE) {
+                resultHTML += `
+                    <div class="receipt-card">
+                        <div class="receipt-header">🧾 匯款概要 (單筆即可)</div>
+                        <div class="summary-row"><span>匯款金額 (USD)</span><span>$${res.usdPrincipal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span></div>
+                        <div class="summary-row fee">
+                            <span>匯款費用 (USD)</span>
+                            <span>$${res.usdFee.toFixed(2)} <span class="fee-badge ${res.usdFee === 10 ? 'fee-low' : 'fee-high'}">手續費</span></span>
+                        </div>
+                        <div class="summary-row"><span>總匯款金額 (USD)</span><span>$${res.usdTotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span></div>
+                        <div class="summary-row"><span>收款金額 (MYR)</span><span>$${res.myr.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span></div>
+                        <div class="summary-row total"><span>應付總額 (TWD)</span><span>$${res.twdTotal.toLocaleString()}</span></div>
+                    </div>`;
 
-            // 3. 最佳方案
-            resultHTML += '<div class="result-item">';
-            resultHTML += '<strong>3️⃣ 最佳匯款方案</strong>';
-
-            // 方案1: 一次匯款
-            const fee1 = calculateFee(needTWD);
-            const total1 = needTWD + fee1;
-
-            if (total1 <= MAX_SINGLE && total1 <= remaining) {
-                resultHTML += '<div class="highlight">';
-                resultHTML += '<h4>✅ 建議：一次匯款即可</h4>';
-                resultHTML += `<div style="font-size: 18px; margin: 10px 0;">`;
-                resultHTML += `💰 匯款金額：<strong style="font-size: 24px; color: #28a745;">NT$ ${needTWD.toFixed(0)}</strong>`;
-                resultHTML += `<span class="fee-badge ${needTWD < FEE_THRESHOLD ? 'fee-low' : 'fee-high'}">`;
-                resultHTML += `${needTWD < FEE_THRESHOLD ? '10美金' : '14美金'}手續費`;
-                resultHTML += `</span><br>`;
-                resultHTML += `💵 手續費：NT$ ${fee1.toFixed(0)}<br>`;
-                resultHTML += `📊 總計：<strong style="font-size: 28px; color: #155724;">NT$ ${total1.toFixed(0)}</strong>`;
-                resultHTML += `</div>`;
-                resultHTML += `<button class="btn btn-success" style="margin-top: 15px;" onclick="confirmAndAdd(${purchaseMYR}, '${note}', ${needTWD}, ${fee1}, ${total1})">✅ 確認並記錄此次匯款</button>`;
-                resultHTML += '</div>';
+                window._tempPurchaseData = { res: res, note: note };
+                resultHTML += `<button class="btn btn-success" onclick="executeConfirmAdd()">✓ 記錄此筆匯款</button>`;
             } else {
-                // 方案2: 分兩次
-                resultHTML += '<div class="highlight warning">';
-                resultHTML += '<h4>⚠️ 需要分兩次匯款</h4>';
-                resultHTML += '</div>';
-
-                // 計算最佳分配（優先省手續費）
-                let bestPlan = findOptimalSplit(needTWD, remaining, purchaseMYR);
+                let bestPlan = findOptimalSplit(purchaseMYR, remaining);
 
                 if (bestPlan) {
-                    resultHTML += '<div class="highlight">';
-                    resultHTML += '<h4>🎯 最佳分次方案（省手續費優先 + 平均分配）</h4>';
+                    resultHTML += `<div class="alert-box warning" style="margin-bottom:15px;">⚠️ 總額超過 5 萬上限，系統已為您規劃最佳分拆方案。</div>`;
                     
-                    resultHTML += '<div class="split-plan">';
-                    resultHTML += '<div class="title">第一次匯款';
-                    resultHTML += `<span class="fee-badge ${bestPlan.split1 < FEE_THRESHOLD ? 'fee-low' : 'fee-high'}">`;
-                    resultHTML += `${bestPlan.split1 < FEE_THRESHOLD ? '10美金' : '14美金'}`;
-                    resultHTML += `</span></div>`;
-                    resultHTML += `<div class="amount">MYR ${bestPlan.myr1.toFixed(2)}</div>`;
-                    resultHTML += `<div class="detail">台幣 NT$ ${bestPlan.split1.toFixed(0)} + 手續費 NT$ ${bestPlan.fee1.toFixed(0)}</div>`;
-                    resultHTML += `<div class="detail"><strong>小計 NT$ ${(bestPlan.split1 + bestPlan.fee1).toFixed(0)}</strong></div>`;
-                    resultHTML += '</div>';
-
-                    resultHTML += '<div class="split-plan">';
-                    resultHTML += '<div class="title">第二次匯款';
-                    resultHTML += `<span class="fee-badge ${bestPlan.split2 < FEE_THRESHOLD ? 'fee-low' : 'fee-high'}">`;
-                    resultHTML += `${bestPlan.split2 < FEE_THRESHOLD ? '10美金' : '14美金'}`;
-                    resultHTML += `</span></div>`;
-                    resultHTML += `<div class="amount">MYR ${bestPlan.myr2.toFixed(2)}</div>`;
-                    resultHTML += `<div class="detail">台幣 NT$ ${bestPlan.split2.toFixed(0)} + 手續費 NT$ ${bestPlan.fee2.toFixed(0)}</div>`;
-                    resultHTML += `<div class="detail"><strong>小計 NT$ ${(bestPlan.split2 + bestPlan.fee2).toFixed(0)}</strong></div>`;
-                    resultHTML += '</div>';
-
-                    // 平衡度指標
-                    const balanceRatio = (Math.min(bestPlan.myr1, bestPlan.myr2) / Math.max(bestPlan.myr1, bestPlan.myr2) * 100).toFixed(0);
-                    resultHTML += `<div class="balance-indicator">`;
-                    resultHTML += `⚖️ 分配平衡度：${balanceRatio}%`;
-                    resultHTML += `</div>`;
-
-                    resultHTML += `<div style="text-align: center; margin-top: 15px; padding: 15px; background: rgba(40, 167, 69, 0.1); border-radius: 8px;">`;
-                    resultHTML += `<div style="font-size: 16px; color: #666;">總手續費</div>`;
-                    resultHTML += `<div style="font-size: 32px; font-weight: bold; color: #28a745;">NT$ ${bestPlan.totalFee.toFixed(0)}</div>`;
-                    resultHTML += `<div style="font-size: 16px; color: #666; margin-top: 5px;">總計 NT$ ${(needTWD + bestPlan.totalFee).toFixed(0)}</div>`;
-                    resultHTML += `</div>`;
-
-                    // 節省金額
-                    const worstFee = (14 * usdToTwd) * 2;
-                    const saved = worstFee - bestPlan.totalFee;
-                    if (saved > 0) {
-                        resultHTML += `<div class="savings-highlight">`;
-                        resultHTML += `💰 相較於兩次都超過3萬，節省 NT$ ${saved.toFixed(0)} 手續費！`;
-                        resultHTML += `</div>`;
+                    const worstFee = 14 * 2;
+                    const saved = worstFee - bestPlan.totalFeeUsd;
+                    if(saved > 0) {
+                        resultHTML += `<div class="savings-highlight">💡 智慧分拆為您省下了 $${saved} USD 手續費！</div>`;
                     }
 
-                    resultHTML += '</div>';
+                    resultHTML += `
+                        <div class="receipt-card">
+                            <div class="receipt-header">📦 匯款 1/2</div>
+                            <div class="summary-row"><span>收款金額 (MYR)</span><span>$${bestPlan.res1.myr.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span></div>
+                            <div class="summary-row fee"><span>匯款費用 (USD)</span><span>$${bestPlan.res1.usdFee.toFixed(2)} <span class="fee-badge ${bestPlan.res1.usdFee === 10 ? 'fee-low' : 'fee-high'}">手續費</span></span></div>
+                            <div class="summary-row total" style="margin-top:10px; padding-top:10px; font-size:16px;"><span>應付 (TWD)</span><span>$${bestPlan.res1.twdTotal.toLocaleString()}</span></div>
+                        </div>`;
+
+                    resultHTML += `
+                        <div class="receipt-card">
+                            <div class="receipt-header">📦 匯款 2/2</div>
+                            <div class="summary-row"><span>收款金額 (MYR)</span><span>$${bestPlan.res2.myr.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span></div>
+                            <div class="summary-row fee"><span>匯款費用 (USD)</span><span>$${bestPlan.res2.usdFee.toFixed(2)} <span class="fee-badge ${bestPlan.res2.usdFee === 10 ? 'fee-low' : 'fee-high'}">手續費</span></span></div>
+                            <div class="summary-row total" style="margin-top:10px; padding-top:10px; font-size:16px;"><span>應付 (TWD)</span><span>$${bestPlan.res2.twdTotal.toLocaleString()}</span></div>
+                        </div>`;
+
+                    resultHTML += `
+                        <div style="text-align: center; margin: 15px 0; color: var(--text-main); font-weight: 800; font-size: 18px;">
+                            <span style="color:var(--text-sub); font-size:14px; font-weight:600; display:block; margin-bottom:4px;">兩筆總計應付</span>
+                            NT$ ${bestPlan.totalTwd.toLocaleString()}
+                        </div>`;
+
+                    window._tempSplitData = { plan: bestPlan, note: note };
+                    resultHTML += `<button class="btn btn-success" onclick="executeSplitConfirmAdd()">✓ 一鍵記錄這兩筆</button>`;
                 } else {
-                    resultHTML += '<div class="highlight error">';
-                    resultHTML += '<h4>❌ 超過本月剩餘額度</h4>';
-                    resultHTML += `<p>需要 NT$ ${(needTWD + fee1).toFixed(0)}，但剩餘額度只有 NT$ ${remaining.toFixed(0)}</p>`;
-                    resultHTML += '</div>';
+                    resultHTML += `<div class="alert-box">❌ 此筆金額過大，即使拆成兩筆仍超過單筆 5 萬限制，請手動分拆。</div>`;
                 }
             }
 
             resultHTML += '</div>';
-            resultHTML += '</div>';
-
             document.getElementById('calculationResult').innerHTML = resultHTML;
+            document.getElementById('calculationResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
-        // 尋找最佳分配方案（新演算法：省手續費優先）
-        function findOptimalSplit(totalTWD, remaining, totalMYR) {
-            let bestPlan = null;
-            let bestScore = -Infinity;
-
-            // 策略：讓其中一筆低於30000，享受10美金優惠
-            // 在這個前提下，盡量平均分配
+        function findOptimalSplit(totalMyr, remainingLimit) {
+            const safeTwdTarget = 29900;
+            const maxUsdTotal = safeTwdTarget / usdToTwd;
+            const maxUsdPrincipal = maxUsdTotal - 10; 
             
-            // 方案A：第一筆低於30000
-            const maxSplit1 = Math.min(FEE_THRESHOLD - 100, totalTWD - 10000); // 留一些空間
-            const minSplit1 = Math.max(10000, totalTWD - (MAX_SINGLE - 500));
+            let myr1 = Math.floor(maxUsdPrincipal * usdToMyr); 
+            let myr2 = totalMyr - myr1;
+
+            if (myr2 <= 0) return null;
+
+            let res1 = calculateRemittance(myr1);
+            let res2 = calculateRemittance(myr2);
+
+            if (res2.twdTotal > MAX_SINGLE) {
+                myr1 = totalMyr / 2;
+                myr2 = totalMyr - myr1;
+                res1 = calculateRemittance(myr1);
+                res2 = calculateRemittance(myr2);
+                
+                if (res1.twdTotal > MAX_SINGLE || res2.twdTotal > MAX_SINGLE) {
+                    return null;
+                }
+            }
+
+            if (res1.twdTotal + res2.twdTotal > remainingLimit) return null;
+
+            return {
+                res1: res1, res2: res2,
+                totalFeeUsd: res1.usdFee + res2.usdFee,
+                totalTwd: res1.twdTotal + res2.twdTotal
+            };
+        }
+
+        function executeConfirmAdd() {
+            const data = window._tempPurchaseData;
+            if(!data) return;
+            addRecord(data.res, data.note);
+            clearForm();
+        }
+
+        function executeSplitConfirmAdd() {
+            const d = window._tempSplitData;
+            if(!d) return;
+            let note1 = d.note ? `${d.note} (1/2)` : '分拆匯款 (1/2)';
+            let note2 = d.note ? `${d.note} (2/2)` : '分拆匯款 (2/2)';
             
-            for (let split1 = minSplit1; split1 <= maxSplit1; split1 += 200) {
-                const fee1 = calculateFee(split1);
-                const split2 = totalTWD - split1;
-                const fee2 = calculateFee(split2);
-                const totalFee = fee1 + fee2;
-
-                // 檢查限制
-                if (split1 + fee1 > MAX_SINGLE || 
-                    split2 + fee2 > MAX_SINGLE ||
-                    split1 + fee1 + split2 + fee2 > remaining ||
-                    split2 <= 0) {
-                    continue;
-                }
-
-                const myr1 = split1 * exchangeRate;
-                const myr2 = split2 * exchangeRate;
-
-                // 評分標準：
-                // 1. 手續費越低越好（權重60%）
-                const maxPossibleFee = (14 * usdToTwd) * 2;
-                const feeScore = ((maxPossibleFee - totalFee) / maxPossibleFee) * 100;
-                
-                // 2. 平衡度越高越好（權重40%）
-                const balanceScore = (Math.min(myr1, myr2) / Math.max(myr1, myr2)) * 100;
-
-                const totalScore = (feeScore * 0.6) + (balanceScore * 0.4);
-
-                if (totalScore > bestScore) {
-                    bestScore = totalScore;
-                    bestPlan = {
-                        split1: split1,
-                        fee1: fee1,
-                        split2: split2,
-                        fee2: fee2,
-                        totalFee: totalFee,
-                        myr1: myr1,
-                        myr2: myr2
-                    };
-                }
-            }
-
-            // 方案B：第二筆低於30000（如果方案A找不到好的）
-            if (!bestPlan || bestScore < 50) {
-                const minSplit2 = 10000;
-                const maxSplit2 = FEE_THRESHOLD - 100;
-                
-                for (let split2 = minSplit2; split2 <= maxSplit2; split2 += 200) {
-                    const split1 = totalTWD - split2;
-                    const fee1 = calculateFee(split1);
-                    const fee2 = calculateFee(split2);
-                    const totalFee = fee1 + fee2;
-
-                    if (split1 + fee1 > MAX_SINGLE || 
-                        split2 + fee2 > MAX_SINGLE ||
-                        split1 + fee1 + split2 + fee2 > remaining ||
-                        split1 <= 0) {
-                        continue;
-                    }
-
-                    const myr1 = split1 * exchangeRate;
-                    const myr2 = split2 * exchangeRate;
-
-                    const maxPossibleFee = (14 * usdToTwd) * 2;
-                    const feeScore = ((maxPossibleFee - totalFee) / maxPossibleFee) * 100;
-                    const balanceScore = (Math.min(myr1, myr2) / Math.max(myr1, myr2)) * 100;
-                    const totalScore = (feeScore * 0.6) + (balanceScore * 0.4);
-
-                    if (totalScore > bestScore) {
-                        bestScore = totalScore;
-                        bestPlan = {
-                            split1: split1,
-                            fee1: fee1,
-                            split2: split2,
-                            fee2: fee2,
-                            totalFee: totalFee,
-                            myr1: myr1,
-                            myr2: myr2
-                        };
-                    }
-                }
-            }
-
-            return bestPlan;
+            addRecord(d.plan.res1, note1);
+            setTimeout(() => {
+                addRecord(d.plan.res2, note2);
+                clearForm();
+            }, 10);
         }
 
-        // 確認並新增記錄
-        function confirmAndAdd(myr, note, twd, fee, total) {
-            if (confirm(`確認要記錄這筆匯款嗎？\n\n馬幣：MYR ${myr.toFixed(2)}\n台幣：NT$ ${twd.toFixed(0)}\n手續費：NT$ ${fee.toFixed(0)}\n總計：NT$ ${total.toFixed(0)}`)) {
-                const record = {
-                    id: Date.now(),
-                    date: new Date().toLocaleDateString('zh-TW'),
-                    myr: myr,
-                    twd: twd,
-                    fee: fee,
-                    totalTWD: total,
-                    note: note || '無'
-                };
-
-                remittances.push(record);
-                saveData();
-                updateDisplay();
-
-                // 清空輸入
-                document.getElementById('purchaseAmount').value = '';
-                document.getElementById('purchaseNote').value = '';
-                document.getElementById('calculationResult').innerHTML = '';
-
-                alert('✅ 匯款記錄已新增！');
-            }
+        function addRecord(res, note) {
+            const record = {
+                id: Date.now().toString() + Math.random().toString(36).substring(2, 7),
+                date: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+                myr: res.myr,
+                usdPrincipal: res.usdPrincipal,
+                usdFee: res.usdFee,
+                twdTotal: res.twdTotal,
+                note: note || ''
+            };
+            remittances.unshift(record);
+            saveData();
+            updateDisplay();
         }
 
-        // 刪除記錄
+        function clearForm() {
+            document.getElementById('purchaseAmount').value = '';
+            document.getElementById('purchaseNote').value = '';
+            document.getElementById('calculationResult').innerHTML = '';
+            document.getElementById('livePreview').textContent = '';
+            window._tempPurchaseData = null;
+            window._tempSplitData = null;
+            
+            // 紀錄成功後，清空草稿
+            localStorage.removeItem('draft_myr');
+            localStorage.removeItem('draft_note');
+        }
+
+        // 即時預覽台幣總額
+        function previewTWD() {
+            const val = parseFloat(document.getElementById('purchaseAmount').value);
+            const preview = document.getElementById('livePreview');
+            if (isNaN(val) || val <= 0) {
+                preview.textContent = '';
+                return;
+            }
+            const res = calculateRemittance(val);
+            preview.innerHTML = `💡 預估應付：NT$ ${res.twdTotal.toLocaleString()} (含手續費)`;
+        }
+
+        // 新增功能：修改特定紀錄的金額 (支援自訂雙幣別)
+        function editRecord(id) {
+            const recordIndex = remittances.findIndex(r => String(r.id) === String(id));
+            if (recordIndex === -1) return;
+            
+            const record = remittances[recordIndex];
+            
+            showModal({
+                title: '✏️ 修改匯款紀錄',
+                message: '您可以手動校正這筆紀錄的馬幣與台幣金額：',
+                type: 'edit-record',
+                defaultValue: { myr: record.myr, twd: record.twdTotal },
+                callback: (vals) => {
+                    if (!vals) return;
+                    
+                    const newMyr = parseFloat(vals.myr);
+                    const newTwd = parseInt(vals.twd, 10);
+                    
+                    if (isNaN(newMyr) || newMyr <= 0 || isNaN(newTwd) || newTwd <= 0) {
+                        showModal({ title: '⚠️ 錯誤', message: '請輸入有效的數字金額！', type: 'alert' });
+                        return;
+                    }
+                    
+                    // 強制覆蓋成使用者手動輸入的數字，不再重新計算台幣
+                    remittances[recordIndex].myr = newMyr;
+                    remittances[recordIndex].twdTotal = newTwd;
+                    
+                    saveData();
+                    updateDisplay();
+                }
+            });
+        }
+
         function deleteRecord(id) {
-            if (confirm('確定要刪除這筆記錄嗎？')) {
-                remittances = remittances.filter(r => r.id !== id);
-                saveData();
-                updateDisplay();
-            }
+            showModal({
+                title: '🗑️ 刪除紀錄',
+                message: '確定刪除此記錄？(將會釋放被佔用的額度)',
+                type: 'confirm',
+                callback: (confirmed) => {
+                    if (confirmed) {
+                        remittances = remittances.filter(r => String(r.id) !== String(id));
+                        saveData();
+                        updateDisplay();
+                    }
+                }
+            });
         }
 
-        // 更新顯示
+        function exportHistory() {
+            if (remittances.length === 0) {
+                showModal({ title: '⚠️ 提示', message: '沒有記錄可匯出！', type: 'alert' });
+                return;
+            }
+            let csvContent = "data:text/csv;charset=utf-8,\uFEFF日期,馬幣(MYR),美金本金(USD),手續費(USD),總應付(TWD),備註\n";
+            remittances.forEach(r => {
+                csvContent += `"${r.date}",${r.myr},${r.usdPrincipal},${r.usdFee},${r.twdTotal},"${r.note}"\n`;
+            });
+            const link = document.createElement("a");
+            link.href = encodeURI(csvContent);
+            link.download = `京匯通紀錄_${new Date().toLocaleDateString('zh-TW').replace(/\//g, '')}.csv`;
+            link.click();
+        }
+
         function updateDisplay() {
-            // 更新額度
-            const used = remittances.reduce((sum, r) => sum + r.totalTWD, 0);
+            const used = remittances.reduce((sum, r) => sum + r.twdTotal, 0);
             const remaining = MONTHLY_LIMIT - used;
-            const percentage = (used / MONTHLY_LIMIT * 100).toFixed(1);
+            const percentage = Math.min((used / MONTHLY_LIMIT * 100), 100);
 
             document.getElementById('remainingQuota').textContent = `NT$ ${remaining.toLocaleString()}`;
             document.getElementById('usedQuota').textContent = `NT$ ${used.toLocaleString()}`;
-            document.getElementById('progressBar').style.width = `${percentage}%`;
-            document.getElementById('progressBar').textContent = `${percentage}%`;
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = `${percentage}%`;
+            
+            // 簡約風的進度條顏色變化
+            if (percentage > 90) progressBar.style.background = 'var(--danger-red)';
+            else if (percentage > 75) progressBar.style.background = 'var(--warning-yellow)';
+            else progressBar.style.background = 'var(--primary-blue)';
 
-            // 更新歷史記錄
             const historyList = document.getElementById('historyList');
             if (remittances.length === 0) {
-                historyList.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">尚無匯款記錄</p>';
+                historyList.innerHTML = '<p style="text-align: center; color: var(--text-sub); padding: 20px;">尚無匯款記錄</p>';
             } else {
                 historyList.innerHTML = remittances.map(r => `
                     <div class="history-item">
                         <div class="history-info">
                             <div class="history-date">${r.date}</div>
-                            <div class="history-amount">MYR ${r.myr.toFixed(2)} → NT$ ${r.totalTWD.toLocaleString()}</div>
-                            <div class="history-note">${r.note}</div>
+                            <div class="history-amount">MYR ${r.myr.toLocaleString('en-US', {minimumFractionDigits: 2})} <span style="color:var(--text-sub); font-size:14px; font-weight:500;">→ NT$ ${r.twdTotal.toLocaleString()}</span></div>
+                            ${r.note ? `<div class="history-note">${r.note}</div>` : ''}
                         </div>
                         <div class="history-actions">
-                            <button class="icon-btn" onclick="deleteRecord(${r.id})" title="刪除">🗑️</button>
+                            <button class="icon-btn edit" onclick="editRecord('${r.id}')" title="修改金額">✏️</button>
+                            <button class="icon-btn delete" onclick="deleteRecord('${r.id}')" title="刪除">✕</button>
                         </div>
                     </div>
                 `).join('');
             }
 
-            // 更新匯率顯示
-            document.getElementById('currentRate').textContent = 
-                `當前匯率：1 TWD = ${exchangeRate.toFixed(6)} MYR`;
+            document.getElementById('currentRate').innerHTML = 
+                `目前設定： 1 USD = ${usdToTwd} TWD ｜ 1 USD = ${usdToMyr} MYR`;
         }
 
-        // 重置月份
         function resetMonth() {
-            if (confirm('確定要重置本月記錄嗎？')) {
-                remittances = [];
-                saveData();
-                updateDisplay();
-                alert('✅ 已重置！');
+            if (remittances.length > 0) {
+                showModal({
+                    title: '🔄 重置月份',
+                    message: '確定清空本月紀錄？這將無法復原。',
+                    type: 'confirm',
+                    confirmText: '確定清空',
+                    callback: (confirmed) => {
+                        if (confirmed) {
+                            remittances = [];
+                            saveData();
+                            updateDisplay();
+                        }
+                    }
+                });
             }
         }
 
-        // 儲存資料
         function saveData() {
-            localStorage.setItem('remittances', JSON.stringify(remittances));
-            localStorage.setItem('exchangeRate', exchangeRate);
-            localStorage.setItem('usdToTwd', usdToTwd);
+            localStorage.setItem('remittances_v4', JSON.stringify(remittances));
+            localStorage.setItem('usdToMyr_v4', usdToMyr);
+            localStorage.setItem('usdToTwd_v4', usdToTwd);
         }
 
-        // 載入資料
+        // 新增：草稿自動記憶功能
+        function saveDraft() {
+            localStorage.setItem('draft_myr', document.getElementById('purchaseAmount').value);
+            localStorage.setItem('draft_note', document.getElementById('purchaseNote').value);
+        }
+
         function loadData() {
-            const saved = localStorage.getItem('remittances');
+            const saved = localStorage.getItem('remittances_v4') || localStorage.getItem('remittances_v3');
             if (saved) remittances = JSON.parse(saved);
-
-            const savedRate = localStorage.getItem('exchangeRate');
-            if (savedRate) exchangeRate = parseFloat(savedRate);
-
-            const savedUsd = localStorage.getItem('usdToTwd');
-            if (savedUsd) usdToTwd = parseFloat(savedUsd);
+            const savedMyr = localStorage.getItem('usdToMyr_v4') || localStorage.getItem('usdToMyr_v3');
+            if (savedMyr) usdToMyr = parseFloat(savedMyr);
+            const savedTwd = localStorage.getItem('usdToTwd_v4') || localStorage.getItem('usdToTwd_v3');
+            if (savedTwd) usdToTwd = parseFloat(savedTwd);
+            
+            // 載入草稿
+            const draftMyr = localStorage.getItem('draft_myr');
+            const draftNote = localStorage.getItem('draft_note');
+            if (draftMyr) {
+                document.getElementById('purchaseAmount').value = draftMyr;
+                // 延遲一點點時間觸發預覽，確保 DOM 準備好
+                setTimeout(previewTWD, 100); 
+            }
+            if (draftNote) {
+                document.getElementById('purchaseNote').value = draftNote;
+            }
         }
     </script>
 </body>
